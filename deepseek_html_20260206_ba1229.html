@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>康复信息管理系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 顶部导航栏 */
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-role {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* 主要内容区域 */
+        .main-content {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        
+        /* 侧边栏 */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            height: fit-content;
+        }
+        
+        .sidebar h3 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .menu {
+            list-style: none;
+        }
+        
+        .menu li {
+            margin-bottom: 10px;
+        }
+        
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: all 0.3s;
+        }
+        
+        .menu a:hover, .menu a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* 主面板 */
+        .main-panel {
+            flex: 1;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .panel-header h2 {
+            color: var(--secondary-color);
+        }
+        
+        /* 按钮样式 */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        /* 筛选区域 */
+        .filter-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .filter-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .filter-group input, .filter-group select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        .filter-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        /* 数据表格 - 横向排列 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            overflow-x: auto;
+            display: block;
+        }
+        
+        .data-table th {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .data-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        /* 提醒样式 */
+        .alert {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .alert-warning {
+            background-color: #fef9e7;
+            border-left: 5px solid var(--warning-color);
+            color: #7d6608;
+        }
+        
+        .alert-info {
+            background-color: #e8f4fc;
+            border-left: 5px solid var(--primary-color);
+            color: #2c3e50;
+        }
+        
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .close-modal {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        .close-modal:hover {
+            color: #000;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .panel-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .filter-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-actions {
+                justify-content: center;
+            }
+        }
+        
+        /* 角色特定样式 */
+        .admin-only {
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .user-only {
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background-color: #d5f4e0;
+            color: var(--success-color);
+        }
+        
+        .status-completed {
+            background-color: #e8f4fc;
+            color: var(--primary-color);
+        }
+        
+        .status-warning {
+            background-color: #fef9e7;
+            color: var(--warning-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>康复信息管理系统</span>
+            </div>
+            <div class="user-info">
+                <span>欢迎，<strong id="current-user">张三</strong></span>
+                <div class="user-role" id="user-role">管理员</div>
+                <button class="btn btn-warning" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> 退出
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 提醒区域 -->
+        <div class="alert alert-warning" id="multi-rehab-alert">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+                <strong>系统监测提醒：</strong>
+                检测到 <strong id="alert-person">李四</strong> 在 <strong id="alert-period">2023年10月1日-2023年12月31日</strong> 期间同时在 <strong id="alert-count">3家</strong> 机构进行康复训练，请管理员注意核查。
+                <a href="#" id="alert-details">查看详情</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- 侧边栏菜单 -->
+            <div class="sidebar">
+                <h3><i class="fas fa-bars"></i> 功能菜单</h3>
+                <ul class="menu">
+                    <li><a href="#" class="active" id="menu-dashboard"><i class="fas fa-home"></i> 信息概览</a></li>
+                    <li><a href="#" id="menu-personal"><i class="fas fa-user"></i> 个人基本资料</a></li>
+                    <li><a href="#" id="menu-rehab"><i class="fas fa-clipboard-list"></i> 康复详情管理</a></li>
+                    <li class="admin-only"><a href="#" id="menu-all-data"><i class="fas fa-database"></i> 全部数据浏览</a></li>
+                    <li class="admin-only"><a href="#" id="menu-query"><i class="fas fa-search"></i> 跨机构查询</a></li>
+                    <li class="admin-only"><a href="#" id="menu-reports"><i class="fas fa-chart-bar"></i> 统计报表</a></li>
+                    <li class="admin-only"><a href="#" id="menu-users"><i class="fas fa-users-cog"></i> 用户管理</a></li>
+                </ul>
+            </div>
+
+            <!-- 主面板 -->
+            <div class="main-panel">
+                <div class="panel-header">
+                    <h2 id="panel-title">康复信息概览</h2>
+                    <div>
+                        <button class="btn btn-primary" id="add-record-btn">
+                            <i class="fas fa-plus"></i> 新增康复记录
+                        </button>
+                        <button class="btn btn-success admin-only" id="export-data-btn">
+                            <i class="fas fa-download"></i> 导出数据
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 筛选区域 -->
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <label for="filter-name">姓名/证件号</label>
+                        <input type="text" id="filter-name" placeholder="输入姓名或证件号">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-org">康复机构</label>
+                        <select id="filter-org">
+                            <option value="">全部机构</option>
+                            <option value="1">阳光康复中心</option>
+                            <option value="2">友爱康复医院</option>
+                            <option value="3">仁爱康复机构</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-project">康复项目</label>
+                        <select id="filter-project">
+                            <option value="">全部项目</option>
+                            <option value="1">物理治疗</option>
+                            <option value="2">职业治疗</option>
+                            <option value="3">语言治疗</option>
+                            <option value="4">心理康复</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-date">康复时间</label>
+                        <input type="month" id="filter-date">
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-primary" id="filter-apply">
+                            <i class="fas fa-filter"></i> 筛选
+                        </button>
+                        <button class="btn" id="filter-reset">
+                            <i class="fas fa-redo"></i> 重置
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 数据表格 -->
+                <div style="overflow-x: auto;">
+                    <table class="data-table" id="rehab-table">
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>性别</th>
+                                <th>出生年月</th>
+                                <th>证件号</th>
+                                <th>机构名称</th>
+                                <th>康复项目</th>
+                                <th>康复金额</th>
+                                <th>开始时间</th>
+                                <th>结束时间</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- 数据行将通过JavaScript动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增/编辑康复记录模态框 -->
+    <div class="modal" id="record-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">新增康复记录</h3>
+                <span class="close-modal" id="close-modal">&times;</span>
+            </div>
+            <form id="record-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-name">姓名 *</label>
+                        <input type="text" id="form-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-gender">性别 *</label>
+                        <select id="form-gender" required>
+                            <option value="">请选择</option>
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-birth">出生年月 *</label>
+                        <input type="month" id="form-birth" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-id">身份证/残疾证号 *</label>
+                        <input type="text" id="form-id" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-org">康复机构 *</label>
+                        <select id="form-org" required>
+                            <option value="">请选择机构</option>
+                            <option value="1">阳光康复中心</option>
+                            <option value="2">友爱康复医院</option>
+                            <option value="3">仁爱康复机构</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-project">康复项目 *</label>
+                        <select id="form-project" required>
+                            <option value="">请选择项目</option>
+                            <option value="1">物理治疗</option>
+                            <option value="2">职业治疗</option>
+                            <option value="3">语言治疗</option>
+                            <option value="4">心理康复</option>
+                            <option value="5">运动康复</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-amount">康复金额 *</label>
+                        <input type="number" id="form-amount" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-status">康复状态</label>
+                        <select id="form-status">
+                            <option value="active">进行中</option>
+                            <option value="completed">已完成</option>
+                            <option value="pending">待开始</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-start">康复开始时间 *</label>
+                        <input type="date" id="form-start" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-end">康复结束时间 *</label>
+                        <input type="date" id="form-end" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="form-notes">备注信息</label>
+                    <textarea id="form-notes" rows="3"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn" id="cancel-btn">取消</button>
+                    <button type="submit" class="btn btn-primary" id="save-btn">保存记录</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 角色切换模态框 -->
+    <div class="modal" id="role-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>切换用户角色</h3>
+                <span class="close-modal" id="close-role-modal">&times;</span>
+            </div>
+            <div class="form-group">
+                <p>选择要体验的用户角色：</p>
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <button class="btn btn-primary" id="switch-admin" style="flex: 1;">
+                        <i class="fas fa-user-shield"></i> 管理员
+                    </button>
+                    <button class="btn btn-success" id="switch-user" style="flex: 1;">
+                        <i class="fas fa-user"></i> 普通用户
+                    </button>
+                </div>
+                <div style="margin-top: 25px; padding: 15px; background-color: #f8f9fa; border-radius: var(--border-radius);">
+                    <h4>角色权限说明：</h4>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li><strong>管理员：</strong>可以查看、编辑、删除所有数据，跨机构查询，导出数据，接收系统提醒</li>
+                        <li><strong>普通用户：</strong>只能查看和编辑自己的数据，只能查看本机构信息</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟康复记录数据
+        const rehabRecords = [
+            {
+                id: 1,
+                name: "张三",
+                gender: "男",
+                birth: "1985-05-12",
+                idNumber: "110101198505123456",
+                orgId: 1,
+                orgName: "阳光康复中心",
+                projectId: 1,
+                projectName: "物理治疗",
+                amount: 3200.00,
+                startDate: "2023-10-01",
+                endDate: "2023-12-31",
+                status: "completed",
+                notes: "康复效果良好",
+                createdBy: "user1"
+            },
+            {
+                id: 2,
+                name: "李四",
+                gender: "女",
+                birth: "1992-08-23",
+                idNumber: "110101199208234567",
+                orgId: 2,
+                orgName: "友爱康复医院",
+                projectId: 2,
+                projectName: "职业治疗",
+                amount: 2800.50,
+                startDate: "2023-11-15",
+                endDate: "2024-02-15",
+                status: "active",
+                notes: "每周三次康复训练",
+                createdBy: "admin"
+            },
+            {
+                id: 3,
+                name: "王五",
+                gender: "男",
+                birth: "1978-11-05",
+                idNumber: "110101197811053456",
+                orgId: 3,
+                orgName: "仁爱康复机构",
+                projectId: 3,
+                projectName: "语言治疗",
+                amount: 1500.00,
+                startDate: "2023-12-01",
+                endDate: "2024-01-31",
+                status: "active",
+                notes: "语言功能逐步恢复",
+                createdBy: "user2"
+            },
+            {
+                id: 4,
+                name: "李四",
+                gender: "女",
+                birth: "1992-08-23",
+                idNumber: "110101199208234567",
+                orgId: 1,
+                orgName: "阳光康复中心",
+                projectId: 4,
+                projectName: "心理康复",
+                amount: 2000.00,
+                startDate: "2023-11-01",
+                endDate: "2024-01-31",
+                status: "active",
+                notes: "同时进行心理康复治疗",
+                createdBy: "admin"
+            },
+            {
+                id: 5,
+                name: "赵六",
+                gender: "女",
+                birth: "2001-03-18",
+                idNumber: "110101200103187654",
+                orgId: 2,
+                orgName: "友爱康复医院",
+                projectId: 1,
+                projectName: "物理治疗",
+                amount: 3500.00,
+                startDate: "2023-09-01",
+                endDate: "2023-12-01",
+                status: "completed",
+                notes: "已完成全部康复疗程",
+                createdBy: "user3"
+            }
+        ];
+
+        // 系统状态
+        let currentUser = {
+            id: "admin",
+            name: "张三",
+            role: "admin", // "admin" 或 "user"
+            orgId: null // 用户角色时有效，管理员为null表示所有机构
+        };
+        
+        let editingRecordId = null;
+
+        // DOM元素
+        const currentUserEl = document.getElementById('current-user');
+        const userRoleEl = document.getElementById('user-role');
+        const logoutBtn = document.getElementById('logout-btn');
+        const multiRehabAlert = document.getElementById('multi-rehab-alert');
+        const alertPersonEl = document.getElementById('alert-person');
+        const alertPeriodEl = document.getElementById('alert-period');
+        const alertCountEl = document.getElementById('alert-count');
+        const menuDashboard = document.getElementById('menu-dashboard');
+        const menuPersonal = document.getElementById('menu-personal');
+        const menuRehab = document.getElementById('menu-rehab');
+        const menuAllData = document.getElementById('menu-all-data');
+        const menuQuery = document.getElementById('menu-query');
+        const menuReports = document.getElementById('menu-reports');
+        const menuUsers = document.getElementById('menu-users');
+        const panelTitle = document.getElementById('panel-title');
+        const addRecordBtn = document.getElementById('add-record-btn');
+        const exportDataBtn = document.getElementById('export-data-btn');
+        const filterApply = document.getElementById('filter-apply');
+        const filterReset = document.getElementById('filter-reset');
+        const tableBody = document.getElementById('table-body');
+        const recordModal = document.getElementById('record-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const closeModal = document.getElementById('close-modal');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const recordForm = document.getElementById('record-form');
+        const roleModal = document.getElementById('role-modal');
+        const closeRoleModal = document.getElementById('close-role-modal');
+        const switchAdmin = document.getElementById('switch-admin');
+        const switchUser = document.getElementById('switch-user');
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUIForRole();
+            renderTable(rehabRecords);
+            checkMultiRehabAlerts();
+            
+            // 显示角色选择模态框
+            setTimeout(() => {
+                roleModal.style.display = 'flex';
+            }, 500);
+        });
+
+        // 更新UI根据角色
+        function updateUIForRole() {
+            currentUserEl.textContent = currentUser.name;
+            userRoleEl.textContent = currentUser.role === 'admin' ? '管理员' : '普通用户';
+            
+            // 显示/隐藏管理员专属功能
+            const adminElements = document.querySelectorAll('.admin-only');
+            adminElements.forEach(el => {
+                el.style.display = currentUser.role === 'admin' ? 'block' : 'none';
+            });
+            
+            // 更新表格数据
+            filterTable();
+        }
+
+        // 渲染表格
+        function renderTable(records) {
+            tableBody.innerHTML = '';
+            
+            if (records.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="11" style="text-align: center; padding: 40px; color: #999;">
+                            <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+                            未找到符合条件的康复记录
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            records.forEach(record => {
+                // 检查用户是否有权限查看此记录
+                if (currentUser.role === 'user' && currentUser.orgId !== record.orgId) {
+                    return;
+                }
+                
+                const row = document.createElement('tr');
+                const statusClass = record.status === 'active' ? 'status-active' : 
+                                  record.status === 'completed' ? 'status-completed' : 'status-warning';
+                const statusText = record.status === 'active' ? '进行中' : 
+                                  record.status === 'completed' ? '已完成' : '待开始';
+                
+                // 检查是否有多机构康复情况
+                const isMultiRehab = checkIfMultiRehab(record);
+                const multiRehabIcon = isMultiRehab ? '<i class="fas fa-exclamation-circle" style="color: #e74c3c; margin-left: 5px;" title="同期多机构康复"></i>' : '';
+                
+                row.innerHTML = `
+                    <td>${record.name}${multiRehabIcon}</td>
+                    <td>${record.gender}</td>
+                    <td>${formatDate(record.birth, 'year-month')}</td>
+                    <td>${record.idNumber}</td>
+                    <td>${record.orgName}</td>
+                    <td>${record.projectName}</td>
+                    <td>¥${record.amount.toFixed(2)}</td>
+                    <td>${formatDate(record.startDate, 'date')}</td>
+                    <td>${formatDate(record.endDate, 'date')}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem;" onclick="editRecord(${record.id})">
+                            <i class="fas fa-edit"></i> ${currentUser.role === 'admin' || record.createdBy === currentUser.id ? '编辑' : '查看'}
+                        </button>
+                        ${currentUser.role === 'admin' ? `
+                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.9rem; margin-left: 5px;" onclick="deleteRecord(${record.id})">
+                            <i class="fas fa-trash"></i> 删除
+                        </button>
+                        ` : ''}
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // 检查是否有多机构康复情况
+        function checkIfMultiRehab(record) {
+            // 查找同一人在同一时间段在其他机构的康复记录
+            const samePersonRecords = rehabRecords.filter(r => 
+                r.idNumber === record.idNumber && 
+                r.id !== record.id &&
+                datesOverlap(r.startDate, r.endDate, record.startDate, record.endDate)
+            );
+            
+            return samePersonRecords.length > 0;
+        }
+
+        // 检查日期是否重叠
+        function datesOverlap(start1, end1, start2, end2) {
+            const d1 = new Date(start1);
+            const d2 = new Date(end1);
+            const d3 = new Date(start2);
+            const d4 = new Date(end2);
+            
+            return (d1 <= d4 && d2 >= d3);
+        }
+
+        // 检查多机构康复提醒
+        function checkMultiRehabAlerts() {
+            const alerts = [];
+            const checkedIds = new Set();
+            
+            rehabRecords.forEach(record => {
+                if (checkedIds.has(record.idNumber)) return;
+                
+                const samePersonRecords = rehabRecords.filter(r => r.idNumber === record.idNumber);
+                if (samePersonRecords.length <= 1) return;
+                
+                // 检查是否有时间重叠的记录
+                let hasOverlap = false;
+                let overlapPeriod = '';
+                
+                for (let i = 0; i < samePersonRecords.length; i++) {
+                    for (let j = i + 1; j < samePersonRecords.length; j++) {
+                        const r1 = samePersonRecords[i];
+                        const r2 = samePersonRecords[j];
+                        
+                        if (datesOverlap(r1.startDate, r1.endDate, r2.startDate, r2.endDate)) {
+                            hasOverlap = true;
+                            overlapPeriod = `${formatDate(r1.startDate, 'date')} - ${formatDate(r1.endDate, 'date')}`;
+                            break;
+                        }
+                    }
+                    if (hasOverlap) break;
+                }
+                
+                if (hasOverlap) {
+                    alerts.push({
+                        name: record.name,
+                        period: overlapPeriod,
+                        count: samePersonRecords.length
+                    });
+                    checkedIds.add(record.idNumber);
+                }
+            });
+            
+            // 更新提醒
+            if (alerts.length > 0 && currentUser.role === 'admin') {
+                multiRehabAlert.style.display = 'flex';
+                const alert = alerts[0];
+                alertPersonEl.textContent = alert.name;
+                alertPeriodEl.textContent = alert.period;
+                alertCountEl.textContent = alert.count;
+            } else {
+                multiRehabAlert.style.display = 'none';
+            }
+        }
+
+        // 筛选表格
+        function filterTable() {
+            const filterName = document.getElementById('filter-name').value.toLowerCase();
+            const filterOrg = document.getElementById('filter-org').value;
+            const filterProject = document.getElementById('filter-project').value;
+            const filterDate = document.getElementById('filter-date').value;
+            
+            let filtered = rehabRecords.filter(record => {
+                // 用户角色只能查看自己机构的数据
+                if (currentUser.role === 'user' && currentUser.orgId !== record.orgId) {
+                    return false;
+                }
+                
+                // 姓名/证件号筛选
+                if (filterName && !record.name.toLowerCase().includes(filterName) && 
+                    !record.idNumber.includes(filterName)) {
+                    return false;
+                }
+                
+                // 机构筛选
+                if (filterOrg && record.orgId.toString() !== filterOrg) {
+                    return false;
+                }
+                
+                // 项目筛选
+                if (filterProject && record.projectId.toString() !== filterProject) {
+                    return false;
+                }
+                
+                // 时间筛选
+                if (filterDate) {
+                    const recordMonth = record.startDate.substring(0, 7); // YYYY-MM
+                    if (recordMonth !== filterDate) {
+                        return false;
+                    }
+                }
+                
+                return true;
+            });
+            
+            renderTable(filtered);
+        }
+
+        // 编辑记录
+        function editRecord(id) {
+            const record = rehabRecords.find(r => r.id === id);
+            if (!record) return;
+            
+            // 用户角色只能编辑自己的记录
+            if (currentUser.role === 'user' && record.createdBy !== currentUser.id) {
+                alert('您只能编辑自己创建的记录！');
+                return;
+            }
+            
+            editingRecordId = id;
+            modalTitle.textContent = '编辑康复记录';
+            
+            // 填充表单
+            document.getElementById('form-name').value = record.name;
+            document.getElementById('form-gender').value = record.gender;
+            document.getElementById('form-birth').value = record.birth.substring(0, 7);
+            document.getElementById('form-id').value = record.idNumber;
+            document.getElementById('form-org').value = record.orgId;
+            document.getElementById('form-project').value = record.projectId;
+            document.getElementById('form-amount').value = record.amount;
+            document.getElementById('form-status').value = record.status;
+            document.getElementById('form-start').value = record.startDate;
+            document.getElementById('form-end').value = record.endDate;
+            document.getElementById('form-notes').value = record.notes || '';
+            
+            recordModal.style.display = 'flex';
+        }
+
+        // 删除记录
+        function deleteRecord(id) {
+            if (!confirm('确定要删除这条康复记录吗？此操作不可撤销。')) {
+                return;
+            }
+            
+            const index = rehabRecords.findIndex(r => r.id === id);
+            if (index !== -1) {
+                rehabRecords.splice(index, 1);
+                renderTable(rehabRecords);
+                checkMultiRehabAlerts();
+                alert('记录已删除！');
+            }
+        }
+
+        // 格式化日期
+        function formatDate(dateString, format = 'date') {
+            if (!dateString) return '';
+            
+            const date = new Date(dateString);
+            
+            if (format === 'year-month') {
+                return date.getFullYear() + '年' + (date.getMonth() + 1) + '月';
+            }
+            
+            return date.getFullYear() + '-' + 
+                   String(date.getMonth() + 1).padStart(2, '0') + '-' + 
+                   String(date.getDate()).padStart(2, '0');
+        }
+
+        // 事件监听器
+        logoutBtn.addEventListener('click', function() {
+            roleModal.style.display = 'flex';
+        });
+
+        menuDashboard.addEventListener('click', function(e) {
+            e.preventDefault();
+            panelTitle.textContent = '康复信息概览';
+            setActiveMenu(this);
+        });
+
+        menuPersonal.addEventListener('click', function(e) {
+            e.preventDefault();
+            panelTitle.textContent = '个人基本资料管理';
+            setActiveMenu(this);
+        });
+
+        menuRehab.addEventListener('click', function(e) {
+            e.preventDefault();
+            panelTitle.textContent = '康复详情管理';
+            setActiveMenu(this);
+        });
+
+        menuAllData.addEventListener('click', function(e) {
+            e.preventDefault();
+            panelTitle.textContent = '全部数据浏览';
+            setActiveMenu(this);
+        });
+
+        menuQuery.addEventListener('click', function(e) {
+            e.preventDefault();
+            panelTitle.textContent = '跨机构查询';
+            setActiveMenu(this);
+            // 模拟跨机构查询功能
+            if (currentUser.role === 'admin') {
+                document.getElementById('filter-org').value = '';
+                filterTable();
+                alert('已切换到跨机构查询模式，可以查看所有机构的康复记录。');
+            }
+        });
+
+        menuReports.addEventListener('click', function(e) {
+            e.preventDefault();
+            panelTitle.textContent = '统计报表';
+            setActiveMenu(this);
+        });
+
+        menuUsers.addEventListener('click', function(e) {
+            e.preventDefault();
+            panelTitle.textContent = '用户管理';
+            setActiveMenu(this);
+        });
+
+        function setActiveMenu(activeItem) {
+            document.querySelectorAll('.menu a').forEach(item => {
+                item.classList.remove('active');
+            });
+            activeItem.classList.add('active');
+        }
+
+        addRecordBtn.addEventListener('click', function() {
+            editingRecordId = null;
+            modalTitle.textContent = '新增康复记录';
+            recordForm.reset();
+            // 设置默认日期
+            const today = new Date();
+            const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, today.getDate());
+            document.getElementById('form-start').value = today.toISOString().substring(0, 10);
+            document.getElementById('form-end').value = nextMonth.toISOString().substring(0, 10);
+            recordModal.style.display = 'flex';
+        });
+
+        exportDataBtn.addEventListener('click', function() {
+            alert('数据导出功能已触发，数据文件正在生成中...');
+        });
+
+        filterApply.addEventListener('click', filterTable);
+
+        filterReset.addEventListener('click', function() {
+            document.getElementById('filter-name').value = '';
+            document.getElementById('filter-org').value = '';
+            document.getElementById('filter-project').value = '';
+            document.getElementById('filter-date').value = '';
+            filterTable();
+        });
+
+        closeModal.addEventListener('click', function() {
+            recordModal.style.display = 'none';
+        });
+
+        cancelBtn.addEventListener('click', function() {
+            recordModal.style.display = 'none';
+        });
+
+        closeRoleModal.addEventListener('click', function() {
+            roleModal.style.display = 'none';
+        });
+
+        switchAdmin.addEventListener('click', function() {
+            currentUser = {
+                id: "admin",
+                name: "张三",
+                role: "admin",
+                orgId: null
+            };
+            updateUIForRole();
+            roleModal.style.display = 'none';
+            alert('已切换到管理员角色，您拥有所有权限。');
+        });
+
+        switchUser.addEventListener('click', function() {
+            currentUser = {
+                id: "user1",
+                name: "李四",
+                role: "user",
+                orgId: 1 // 阳光康复中心
+            };
+            updateUIForRole();
+            roleModal.style.display = 'none';
+            alert('已切换到普通用户角色，您只能查看和编辑自己的信息，且只能查看本机构数据。');
+        });
+
+        // 表单提交
+        recordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const orgSelect = document.getElementById('form-org');
+            const projectSelect = document.getElementById('form-project');
+            
+            const record = {
+                id: editingRecordId || rehabRecords.length + 1,
+                name: document.getElementById('form-name').value,
+                gender: document.getElementById('form-gender').value,
+                birth: document.getElementById('form-birth').value + '-01',
+                idNumber: document.getElementById('form-id').value,
+                orgId: parseInt(orgSelect.value),
+                orgName: orgSelect.options[orgSelect.selectedIndex].text,
+                projectId: parseInt(projectSelect.value),
+                projectName: projectSelect.options[projectSelect.selectedIndex].text,
+                amount: parseFloat(document.getElementById('form-amount').value),
+                startDate: document.getElementById('form-start').value,
+                endDate: document.getElementById('form-end').value,
+                status: document.getElementById('form-status').value,
+                notes: document.getElementById('form-notes').value,
+                createdBy: currentUser.id
+            };
+            
+            if (editingRecordId) {
+                // 更新记录
+                const index = rehabRecords.findIndex(r => r.id === editingRecordId);
+                if (index !== -1) {
+                    rehabRecords[index] = record;
+                }
+            } else {
+                // 新增记录
+                rehabRecords.push(record);
+            }
+            
+            // 更新表格
+            renderTable(rehabRecords);
+            checkMultiRehabAlerts();
+            
+            // 关闭模态框
+            recordModal.style.display = 'none';
+            
+            alert(editingRecordId ? '记录更新成功！' : '记录添加成功！');
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(e) {
+            if (e.target === recordModal) {
+                recordModal.style.display = 'none';
+            }
+            if (e.target === roleModal) {
+                roleModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
